@@ -106,9 +106,9 @@ private:
           ttcore::ShardStatus::Presharded) {
         RankedTensorType localShapeType = shardingAttr.getLocalShape();
         // Create a new tensor type with the local shape but preserving the
-        // encoding
+        // element type and encoding from the original type
         return RankedTensorType::get(localShapeType.getShape(),
-                                     localShapeType.getElementType(),
+                                     defaultType.getElementType(),
                                      defaultType.getEncoding());
       }
     }
